@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Countdown</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #0d1117; /* Dark background */
+            color: #c9d1d9; /* Light text color */
+            text-align: center;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #58a6ff; /* Blue accent */
+        }
+
+        #countdown {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border: 2px solid #30363d;
+            border-radius: 10px;
+            background-color: #161b22; /* Slightly lighter dark background for container */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .time-unit {
+            padding: 15px;
+            background-color: #010409;
+            border-radius: 8px;
+            min-width: 80px;
+        }
+
+        .time-unit span {
+            display: block;
+            font-size: 3em;
+            font-weight: bold;
+            color: #58a6ff;
+            line-height: 1;
+        }
+
+        .time-unit small {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            color: #8b949e;
+        }
+
+        #message {
+            margin-top: 30px;
+            font-size: 3em;
+            color: #3fb950; /* Green accent for success */
+            font-weight: bold;
+            display: none; /* Initially hidden */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Countdown to 2026! 🚀</h1>
+
+    <div id="countdown">
+        <div class="time-unit">
+            <span id="days">00</span>
+            <small>Days</small>
+        </div>
+        <div class="time-unit">
+            <span id="hours">00</span>
+            <small>Hours</small>
+        </div>
+        <div class="time-unit">
+            <span id="minutes">00</span>
+            <small>Minutes</small>
+        </div>
+        <div class="time-unit">
+            <span id="seconds">00</span>
+            <small>Seconds</small>
+        </div>
+    </div>
+
+    <div id="message">Happy New Year! 🎉</div>
+
+    <script>
+        // Set the date we're counting down to (Jan 1, 2026, 00:00:00 local time)
+        const countdownDate = new Date("Jan 1, 2026 00:00:00").getTime();
+
+        // Update the countdown every 1 second
+        const x = setInterval(function() {
+
+            // Get today's date and time
+            const now = new Date().getTime();
+
+            // Find the distance between now and the countdown date
+            const distance = countdownDate - now;
+
+            // Time calculations for days, hours, minutes, and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result in the corresponding elements
+            document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+
+            // If the countdown is finished, display a message
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").style.display = "none";
+                document.getElementById("message").style.display = "block";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
